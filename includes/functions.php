@@ -24,9 +24,19 @@ function calc_price($base, $weight){
 }
 function booking_code(){ return 'BK' . date('YmdHis') . random_int(10,99); }
 function invoice_code(){ return 'HD' . date('YmdHis') . random_int(10,99); }
-function validate_business_time($date,$time){
-    if(strtotime($date . ' ' . $time) < time()) return 'Không được đặt lịch trong quá khứ';
-    $hm = substr($time,0,5);
-    if($hm < BUSINESS_START || $hm > BUSINESS_END) return 'Chỉ đặt lịch trong giờ hành chính '.BUSINESS_START.'-'.BUSINESS_END;
+function validate_business_time($date, $time, $bufferMinutes = 30) {
+    // 1. Kiểm tra ngày/giờ trong quá khứ hoặc chưa đủ thời gian đệm (buffer)
+    $bookingTimestamp = strtotime($date . ' ' . $time);
+    $minAllowedTimestamp = time() + ($bufferMinutes * 60);
+
+    if ($bookingTimestamp < $minAllowedTimestamp) {
+        return 'Vui lòng đặt lịch cách thời điểm hiện tại ít nhất ' . $bufferMinutes . ' phút.';
+    }
+
+    // 2. Kiểm tra giờ hành chính
+    $hm = substr($time, 0, 5);
+    if ($hm < BUSINESS_START || $hm > BUSINESS_END) {
+        return 'Chỉ đặt lịch trong giờ hành chính ' . BUSINESS_START . '-' . BUSINESS_END;
+    }
     return null;
 }

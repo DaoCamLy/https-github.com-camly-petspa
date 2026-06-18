@@ -36,7 +36,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $time       = $_POST['appointment_time'] ?? '';
 
     $err = validate_business_time($date, $time);
-
+    
     if(!$err){
         if($time < '08:00' || $time > '18:00'){
             $err = 'Giờ hẹn phải từ 08:00 đến 18:00';
