@@ -71,7 +71,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
                 flash(
                     'success',
-                    'Mã OTP đã được gửi đến email của bạn. Mã có hiệu lực trong 30 phút.'
+                    'Mã OTP đã được gửi đến email của bạn. Mã có hiệu lực trong 15 phút.'
                 );
 
                 redirect('/auth/verify_otp.php');

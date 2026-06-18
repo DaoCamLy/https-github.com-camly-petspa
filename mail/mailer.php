@@ -58,21 +58,27 @@ function createMailer()
 function sendOtpEmail($toEmail, $otp)
 {
     try {
-
         $mail = createMailer();
-
         $mail->addAddress($toEmail);
-
         $mail->Subject = 'Mã OTP đặt lại mật khẩu';
+        
+        // Cấu hình để gửi email dạng HTML
+        $mail->isHTML(true); 
 
         $mail->Body = "
-            <h2>PetSpa Pro</h2>
-
-            <p>Mã OTP của bạn là:</p>
-
-            <h1 style='color:#6f42c1;'>$otp</h1>
-
-            <p>Mã có hiệu lực trong 15 phút.</p>
+            <div style='font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 10px;'>
+                <h2 style='color: #333;'>PetSpa Pro - Xác thực tài khoản</h2>
+                <p>Chào bạn,</p>
+                <p>Chúng tôi đã nhận được yêu cầu xác thực từ tài khoản của bạn. Vui lòng sử dụng mã OTP dưới đây để hoàn tất:</p>
+                
+                <div style='background-color: #f4f4f4; padding: 15px; text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 5px; color: #6f42c1; border-radius: 5px; margin: 20px 0;'>
+                    $otp
+                </div>
+                
+                <p style='color: #666; font-size: 14px;'>Mã này có hiệu lực trong vòng <strong>15 phút</strong>.</p>
+                <p style='color: #d9534f; font-size: 14px;'><em>Lưu ý: Không chia sẻ mã này với bất kỳ ai để đảm bảo an toàn cho tài khoản của bạn.</em></p>
+                <p>Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email này.</p>
+            </div>
         ";
 
         $mail->AltBody = "Mã OTP đặt lại mật khẩu của bạn là: $otp. Mã có hiệu lực trong 15 phút.";
@@ -80,12 +86,11 @@ function sendOtpEmail($toEmail, $otp)
         return $mail->send();
 
     } catch (Exception $e) {
-
-        echo 'Lỗi gửi OTP: ' . $mail->ErrorInfo;
-        exit;
+        // Lưu ý: Nên dùng log thay vì echo/exit trong môi trường production
+        error_log('Lỗi gửi OTP: ' . $e->getMessage());
+        return false;
     }
 }
-
 /*
 |--------------------------------------------------------------------------
 | Gửi email xác nhận đặt lịch
